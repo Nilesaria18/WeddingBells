@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Bells//Rushali and Nilesh//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Rushali and Nilesh
+BEGIN:VEVENT
+UID:rn-2027-sangeet@weddingbells.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270125T123000Z
+SUMMARY:Sangeet | Rushali & Nilesh
+LOCATION:Cloud\, Atmosphere\, Hotel O2 Oxygen\, 641\, VIP Road\, Kaikhali\
+ , Kolkata 700052\, India
+DESCRIPTION:6:00 PM IST onwards\nhttps://www.google.com/maps/search/?api=1
+ &query=Hotel%20O2%20Oxygen%2C%20641%2C%20VIP%20Road%2C%20Kaikhali%2C%20Ko
+ lkata%20700052%2C%20India
+URL:https://www.google.com/maps/search/?api=1&query=Hotel%20O2%20Oxygen%2C
+ %20641%2C%20VIP%20Road%2C%20Kaikhali%2C%20Kolkata%20700052%2C%20India
+END:VEVENT
+END:VCALENDAR

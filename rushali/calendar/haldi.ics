@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Bells//Rushali and Nilesh//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Rushali and Nilesh
+BEGIN:VEVENT
+UID:rn-2027-haldi@weddingbells.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270126T033000Z
+SUMMARY:Haldi | Rushali & Nilesh
+LOCATION:Aire – Poolside\, Hotel Soot\, VIP Road\, Kaikhali\, Kolkata 70
+ 0052\, India
+DESCRIPTION:9:00 AM IST onwards\nhttps://maps.app.goo.gl/xvXh2Hgb9KPF6cM5A
+URL:https://maps.app.goo.gl/xvXh2Hgb9KPF6cM5A
+END:VEVENT
+END:VCALENDAR

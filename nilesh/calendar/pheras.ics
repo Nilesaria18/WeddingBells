@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Bells//Nilesh and Rushali//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Nilesh and Rushali
+BEGIN:VEVENT
+UID:nr-2027-pheras@weddingbells.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270126T163000Z
+SUMMARY:Pheras | Nilesh & Rushali
+LOCATION:Victoria\, Hotel Soot\, VIP Road\, Kaikhali\, Kolkata 700052\, In
+ dia
+DESCRIPTION:10:00 PM IST onwards\nhttps://maps.app.goo.gl/xvXh2Hgb9KPF6cM5
+ A
+URL:https://maps.app.goo.gl/xvXh2Hgb9KPF6cM5A
+END:VEVENT
+END:VCALENDAR

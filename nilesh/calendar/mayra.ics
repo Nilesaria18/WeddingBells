@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wedding Bells//Nilesh and Rushali//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Nilesh and Rushali
+BEGIN:VEVENT
+UID:nr-2027-mayra@weddingbells.local
+DTSTAMP:20261222T000000Z
+DTSTART:20270125T053000Z
+SUMMARY:Mayra | Nilesh & Rushali
+LOCATION:Aurum\, Hotel Soot\, VIP Road\, Kaikhali\, Kolkata 700052\, India
+DESCRIPTION:11:00 AM IST onwards\nhttps://maps.app.goo.gl/xvXh2Hgb9KPF6cM5
+ A
+URL:https://maps.app.goo.gl/xvXh2Hgb9KPF6cM5A
+END:VEVENT
+END:VCALENDAR
