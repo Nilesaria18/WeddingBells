@@ -185,25 +185,6 @@ img{max-width:100%;display:block}
 .place p{font-size:1.22rem;line-height:1.44}
 .place .caps{font-size:.84rem;color:var(--rose);letter-spacing:.16em}
 .place .outline{margin-top:1.62rem}
-/* Family welcome, set on the original invitation stationery. */
-.family-welcome{
-  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;
-  padding:clamp(4rem,12.5vw,9.4rem) 1.25rem 1.5rem;
-  background:#fceddf url("assets/family-paper.webp") center/100% 100% no-repeat;color:#77421b;
-}
-.family-welcome::before{
-  content:"";position:absolute;z-index:-1;inset:0;margin-inline:auto;max-width:75rem;
-  background:url("assets/toran.webp") no-repeat center top/100% auto;opacity:.83;pointer-events:none
-}
-.welcome-ganesh{height:clamp(3.4rem,8.6vw,4.8rem);aspect-ratio:115/143}
-.welcome-mantra{width:clamp(9.5rem,33vw,12.7rem);aspect-ratio:380/102;margin:.8rem 0 .7rem}
-.family-welcome h2{font:700 clamp(2.3rem,4.5vw,3.3rem)/1.1 var(--body);letter-spacing:-.025em;color:var(--rose)}
-.family-welcome p{max-width:min(32rem,83vw);margin:.65rem 0 0;text-wrap:balance;font:italic clamp(1.23rem,2.55vw,1.51rem)/1.25 var(--body)}
-.family-welcome h3{margin:1.25rem 0 .8rem;font:700 clamp(1.55rem,3.2vw,2rem)/1.13 var(--body);color:var(--rose);display:flex;align-items:center;gap:.7rem}
-.family-welcome h3::before,.family-welcome h3::after{content:"";width:clamp(1rem,7vw,3.5rem);height:1px;background:linear-gradient(90deg,transparent,var(--rule))}
-.family-welcome h3::after{transform:rotate(180deg)}
-.blessings{margin:0;padding:0;list-style:none;display:grid;gap:clamp(.88rem,1.6vw,1.1rem);font:400 clamp(1.13rem,2.2vw,1.31rem)/1.2 var(--body)}
-.family-welcome .kalash{width:clamp(3.2rem,9vw,4.2rem);aspect-ratio:74/102;margin:1.4rem auto 0}
 .farewell{min-height:clamp(34rem,59vw,57rem);background:var(--view) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding-bottom:9%}
 .parting{color:var(--rose);width:48%}
 .count{display:flex;justify-content:center;max-width:33rem;margin:1.7rem auto 2.1rem}
@@ -327,6 +308,47 @@ dialog a{width:100%;margin:.35rem 0}
  .farewell{min-height:31rem;padding-bottom:9%}
  .parting{width:57%}
 }
+/* Closing scroll echoes the opening invitation. */
+.invitation.family-welcome{min-height:0;padding:clamp(3.6rem,7vw,6.25rem) 0}
+.family-welcome .letter{padding-block:clamp(2.2rem,4.8vw,3.1rem) clamp(2rem,3.9vw,2.7rem)}
+.family-welcome .mantra{margin-bottom:.86rem}
+.family-welcome h2{font-size:clamp(2.5rem,4.25vw,3.85rem);line-height:1.04}
+.family-welcome .sub{max-width:29rem;margin:.85rem auto 0;text-wrap:balance;line-height:1.27}
+.family-welcome h3{justify-content:center;font-size:.89rem;letter-spacing:.19em;color:#804820;margin:1.75rem auto 1.13rem}
+.blessings{list-style:none;margin:auto;padding:0;max-width:40rem;display:grid;grid-template-columns:1fr 1fr;row-gap:1.2rem}
+.blessings li{padding:0 .5rem;font-size:clamp(1.2rem,1.55vw,1.34rem);line-height:1.22;text-wrap:balance}
+.blessings li:nth-last-child(odd):not(:only-child){border-left:1px solid #c2985180}
+.blessings li:first-child:nth-last-child(odd){grid-column:1/-1;border:none}
+.family-welcome .ornament{margin:1.5rem 0 0}
+.family-welcome .ornament .icon{width:2.5rem;height:1.5rem}
+.family-welcome .ornament::before,.family-welcome .ornament::after{width:3rem}
+@media(max-width:44rem){
+  .invitation.family-welcome{padding:2.8rem 0}
+  .family-welcome .letter{padding:1.9rem 1.52rem 1.85rem}
+  .family-welcome .deity{height:2.95rem;margin-bottom:.48rem}
+  .family-welcome .mantra{margin-bottom:.66rem}
+  .family-welcome h2{font-size:clamp(2.06rem,9.4vw,2.65rem)}
+  .family-welcome .sub{font-size:1.2rem;line-height:1.2;margin-top:.72rem}
+  .family-welcome h3{font-size:.875rem;letter-spacing:.16em;margin:1.35rem auto .9rem;gap:.54rem}
+  .blessings{grid-template-columns:1fr;gap:.91rem}
+  .blessings li{font-size:clamp(1.11rem,4.7vw,1.21rem);padding:0;line-height:1.19}
+  .blessings li:nth-last-child(odd):not(:only-child){border:none}
+  .family-welcome .ornament{margin:1.12rem auto 0}
+  .family-welcome .ornament .icon{width:2.1rem;height:1.3rem}
+}
+
+.shortEventLabel{display:none}
+@media(max-width:44rem){
+  .navigation .links{font-size:clamp(.89rem,3.8vw,.96rem);gap:clamp(.7rem,3.3vw,1.35rem)}
+}
+@media(max-width:24rem){
+  .longEventLabel{display:none}
+  .shortEventLabel{display:inline}
+  .navigation .links{font-size:.89rem;gap:clamp(.58rem,3vw,.8rem)}
+}
+@media(max-width:21.5rem){
+  .navigation .links{gap:.55rem;font-size:.875rem}
+}
 </style>
 </head>
 <body class="closed">
@@ -370,9 +392,10 @@ dialog a{width:100%;margin:.35rem 0}
     <button class="monogram" type="button" id="replay" aria-label="Return to the cover" title="Return to the cover"><span>N</span><span>R</span></button>
     <div class="links">
       <a href="#invitation" class="introLink">Invitation</a>
-      <a href="#celebrations">Celebrations</a>
+      <a href="#celebrations"><span class="longEventLabel">Celebrations</span><span class="shortEventLabel">Events</span></a>
       <a href="#photos">Photos</a>
       <a href="#venues">Venues</a>
+      <a href="#saria-family">Family</a>
     </div>
   </nav>
   <section class="invitation" id="invitation" aria-label="The invitation">
@@ -432,20 +455,26 @@ dialog a{width:100%;margin:.35rem 0}
     <div class="addressBook" id="addressBook"></div>
   </section>
 
-  <section class="family-welcome" id="saria-family" aria-labelledby="family-title">
-    <img class="welcome-ganesh" src="assets/ganesh.svg" alt="Shri Ganesh" loading="lazy">
-    <img class="welcome-mantra" src="assets/blessing.svg" alt="Om Gam Ganapataye Namah" loading="lazy">
-    <h2 id="family-title">Saria Family</h2>
-    <p>Our entire family warmly welcomes you to the wedding of Nilesh and Rushali. We would be honoured by your presence and blessings.</p>
-    <h3>Blessings from</h3>
-    <ul class="blessings" role="list">
-      <li>Late Banwari Lal Agarwala<br>Late Draupadi Devi Agarwala</li>
-      <li>Shri Sushil Agarwala<br>Smt. Kusum Agarwala</li>
-      <li>Shri Rajender Agarwala<br>Smt. Suchitra Agarwala</li>
-      <li>Shri Suresh Agarwala<br>Smt. Seema Agarwala</li>
-      <li>Shri Arun Kumar Agarwala<br>Smt. Savita Agarwala</li>
-    </ul>
-    <img class="kalash" src="assets/kalash.svg" alt="" loading="lazy">
+  <section class="invitation part family-welcome" id="saria-family" aria-labelledby="family-title">
+    <div class="scroll">
+      <div class="roller top" aria-hidden="true"></div>
+      <div class="letter">
+        <img class="deity" src="assets/ganesh.svg" alt="Shri Ganesh">
+        <img class="mantra" src="assets/blessing.svg" alt="Om Gam Ganapataye Namah">
+        <h2 id="family-title">Saria Family</h2>
+        <p class="sub">Our entire family warmly welcomes you to the wedding of Nilesh and Rushali. We would be honoured by your presence and blessings.</p>
+        <h3 class="caps ruled">Blessings from</h3>
+        <ul class="blessings" role="list">
+          <li>Late Banwari Lal Agarwala<br>Late Draupadi Devi Agarwala</li>
+          <li>Shri Sushil Agarwala<br>Smt. Kusum Agarwala</li>
+          <li>Shri Rajender Agarwala<br>Smt. Suchitra Agarwala</li>
+          <li>Shri Suresh Agarwala<br>Smt. Seema Agarwala</li>
+          <li>Shri Arun Kumar Agarwala<br>Smt. Savita Agarwala</li>
+        </ul>
+        <div class="ornament" aria-hidden="true"><svg class="icon"><use href="#lotus"/></svg></div>
+      </div>
+      <div class="roller bottom" aria-hidden="true"></div>
+    </div>
   </section>
 
   <footer class="farewell">

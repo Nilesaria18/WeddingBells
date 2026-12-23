@@ -309,6 +309,47 @@ dialog a{width:100%;margin:.35rem 0}
  .farewell{min-height:31rem;padding-bottom:9%}
  .parting{width:57%}
 }
+/* Closing scroll echoes the opening invitation. */
+.invitation.family-welcome{min-height:0;padding:clamp(3.6rem,7vw,6.25rem) 0}
+.family-welcome .letter{padding-block:clamp(2.2rem,4.8vw,3.1rem) clamp(2rem,3.9vw,2.7rem)}
+.family-welcome .mantra{margin-bottom:.86rem}
+.family-welcome h2{font-size:clamp(2.5rem,4.25vw,3.85rem);line-height:1.04}
+.family-welcome .sub{max-width:29rem;margin:.85rem auto 0;text-wrap:balance;line-height:1.27}
+.family-welcome h3{justify-content:center;font-size:.89rem;letter-spacing:.19em;color:#804820;margin:1.75rem auto 1.13rem}
+.blessings{list-style:none;margin:auto;padding:0;max-width:40rem;display:grid;grid-template-columns:1fr 1fr;row-gap:1.2rem}
+.blessings li{padding:0 .5rem;font-size:clamp(1.2rem,1.55vw,1.34rem);line-height:1.22;text-wrap:balance}
+.blessings li:nth-last-child(odd):not(:only-child){border-left:1px solid #c2985180}
+.blessings li:first-child:nth-last-child(odd){grid-column:1/-1;border:none}
+.family-welcome .ornament{margin:1.5rem 0 0}
+.family-welcome .ornament .icon{width:2.5rem;height:1.5rem}
+.family-welcome .ornament::before,.family-welcome .ornament::after{width:3rem}
+@media(max-width:44rem){
+  .invitation.family-welcome{padding:2.8rem 0}
+  .family-welcome .letter{padding:1.9rem 1.52rem 1.85rem}
+  .family-welcome .deity{height:2.95rem;margin-bottom:.48rem}
+  .family-welcome .mantra{margin-bottom:.66rem}
+  .family-welcome h2{font-size:clamp(2.06rem,9.4vw,2.65rem)}
+  .family-welcome .sub{font-size:1.2rem;line-height:1.2;margin-top:.72rem}
+  .family-welcome h3{font-size:.875rem;letter-spacing:.16em;margin:1.35rem auto .9rem;gap:.54rem}
+  .blessings{grid-template-columns:1fr;gap:.91rem}
+  .blessings li{font-size:clamp(1.11rem,4.7vw,1.21rem);padding:0;line-height:1.19}
+  .blessings li:nth-last-child(odd):not(:only-child){border:none}
+  .family-welcome .ornament{margin:1.12rem auto 0}
+  .family-welcome .ornament .icon{width:2.1rem;height:1.3rem}
+}
+
+.shortEventLabel{display:none}
+@media(max-width:44rem){
+  .navigation .links{font-size:clamp(.89rem,3.8vw,.96rem);gap:clamp(.7rem,3.3vw,1.35rem)}
+}
+@media(max-width:24rem){
+  .longEventLabel{display:none}
+  .shortEventLabel{display:inline}
+  .navigation .links{font-size:.89rem;gap:clamp(.58rem,3vw,.8rem)}
+}
+@media(max-width:21.5rem){
+  .navigation .links{gap:.55rem;font-size:.875rem}
+}
 </style>
 </head>
 <body class="closed">
@@ -352,9 +393,10 @@ dialog a{width:100%;margin:.35rem 0}
     <button class="monogram" type="button" id="replay" aria-label="Return to the cover" title="Return to the cover"><span>R</span><span>N</span></button>
     <div class="links">
       <a href="#invitation" class="introLink">Invitation</a>
-      <a href="#celebrations">Celebrations</a>
+      <a href="#celebrations"><span class="longEventLabel">Celebrations</span><span class="shortEventLabel">Events</span></a>
       <a href="#photos">Photos</a>
       <a href="#venues">Venues</a>
+      <a href="#shome-family">Family</a>
     </div>
   </nav>
   <section class="invitation" id="invitation" aria-label="The invitation">
@@ -412,6 +454,25 @@ dialog a{width:100%;margin:.35rem 0}
     <h2 id="venueTitle">The venues</h2>
     <p class="sub">VIP Road, Kaikhali <span>·</span> Kolkata</p>
     <div class="addressBook" id="addressBook"></div>
+  </section>
+
+  <section class="invitation part family-welcome" id="shome-family" aria-labelledby="family-title">
+    <div class="scroll">
+      <div class="roller top" aria-hidden="true"></div>
+      <div class="letter">
+        <img class="deity" src="assets/ganesh.svg" alt="Shri Ganesh">
+        <img class="mantra" src="assets/blessing.svg" alt="Om Gam Ganapataye Namah">
+        <h2 id="family-title">The Entire Shome Family</h2>
+        <p class="sub">We request the honour of your presence and seek your blessings at the wedding of Rushali and Nilesh.</p>
+        <h3 class="caps ruled">Blessings from</h3>
+        <ul class="blessings" role="list">
+          <li>Smt. Nilima Shome<br>Late Sunil Shome</li>
+          <li>Late Sova Bose<br>Late Manashij Kumar Bose</li>
+        </ul>
+        <div class="ornament" aria-hidden="true"><svg class="icon"><use href="#lotus"/></svg></div>
+      </div>
+      <div class="roller bottom" aria-hidden="true"></div>
+    </div>
   </section>
 
   <footer class="farewell">
