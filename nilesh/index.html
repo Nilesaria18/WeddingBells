@@ -177,7 +177,6 @@ img{max-width:100%;display:block}
 .frame img[src$="ring.webp"]{object-position:48% center}
 .frame img[src$="beach.webp"]{object-position:50% 90%}
 .frame img[src$="lights.webp"]{object-position:50% 95%}
-.frame img[src$="lanterns.webp"]{object-position:50% 83%}
 @media(hover:hover){.frame img{transition:transform .6s ease}.frame:hover img{transform:scale(1.04)}}
 .addressBook{margin:2.75rem auto 0;display:grid;grid-template-columns:1fr 1fr;max-width:62rem}
 .place{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:1.1rem 1.35rem .7rem}
@@ -186,6 +185,25 @@ img{max-width:100%;display:block}
 .place p{font-size:1.22rem;line-height:1.44}
 .place .caps{font-size:.84rem;color:var(--rose);letter-spacing:.16em}
 .place .outline{margin-top:1.62rem}
+/* Family welcome, set on the original invitation stationery. */
+.family-welcome{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;
+  padding:clamp(4rem,12.5vw,9.4rem) 1.25rem 1.5rem;
+  background:#fceddf url("assets/family-paper.webp") center/100% 100% no-repeat;color:#77421b;
+}
+.family-welcome::before{
+  content:"";position:absolute;z-index:-1;inset:0;margin-inline:auto;max-width:75rem;
+  background:url("assets/toran.webp") no-repeat center top/100% auto;opacity:.83;pointer-events:none
+}
+.welcome-ganesh{height:clamp(3.4rem,8.6vw,4.8rem);aspect-ratio:115/143}
+.welcome-mantra{width:clamp(9.5rem,33vw,12.7rem);aspect-ratio:380/102;margin:.8rem 0 .7rem}
+.family-welcome h2{font:700 clamp(2.3rem,4.5vw,3.3rem)/1.1 var(--body);letter-spacing:-.025em;color:var(--rose)}
+.family-welcome p{max-width:min(32rem,83vw);margin:.65rem 0 0;text-wrap:balance;font:italic clamp(1.23rem,2.55vw,1.51rem)/1.25 var(--body)}
+.family-welcome h3{margin:1.25rem 0 .8rem;font:700 clamp(1.55rem,3.2vw,2rem)/1.13 var(--body);color:var(--rose);display:flex;align-items:center;gap:.7rem}
+.family-welcome h3::before,.family-welcome h3::after{content:"";width:clamp(1rem,7vw,3.5rem);height:1px;background:linear-gradient(90deg,transparent,var(--rule))}
+.family-welcome h3::after{transform:rotate(180deg)}
+.blessings{margin:0;padding:0;list-style:none;display:grid;gap:clamp(.88rem,1.6vw,1.1rem);font:400 clamp(1.13rem,2.2vw,1.31rem)/1.2 var(--body)}
+.family-welcome .kalash{width:clamp(3.2rem,9vw,4.2rem);aspect-ratio:74/102;margin:1.4rem auto 0}
 .farewell{min-height:clamp(34rem,59vw,57rem);background:var(--view) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;padding-bottom:9%}
 .parting{color:var(--rose);width:48%}
 .count{display:flex;justify-content:center;max-width:33rem;margin:1.7rem auto 2.1rem}
@@ -323,7 +341,7 @@ dialog a{width:100%;margin:.35rem 0}
   <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
 </svg>
 
-<audio id="melody" preload="none" src="assets/violin.mp3" loop></audio>
+<audio id="melody" preload="none" src="assets/saria-parivar-mein-shubh-karaj.mp3" loop></audio>
 <button type="button" id="sound" class="disc" aria-label="Play music" aria-pressed="false" title="Play music">
   <svg class="icon" aria-hidden="true"><use href="#note"/></svg>
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -367,14 +385,14 @@ dialog a{width:100%;margin:.35rem 0}
         <div class="family">
           <div>
             <h2><img src="assets/nilesh.svg" alt="Nilesh"></h2>
-            <p><em>Son of</em> Smt. Savita Agarwala &amp; <br>Shri Arun Kumar Agarwala</p>
-            <p><em>Grandson of</em> Late Draupadi Devi Agarwala &amp; <br>Late Banwari Lal Agarwala</p>
+            <p><em>Son of</em> Shri Arun Kumar Agarwala &amp; <br>Smt. Savita Agarwala</p>
+            <p><em>Grandson of</em> Late Banwari Lal Agarwala &amp; <br>Late Draupadi Devi Agarwala</p>
           </div>
           <div class="and" aria-label="and">&amp;</div>
           <div>
             <h2><img src="assets/rushali.svg" alt="Rushali"></h2>
-            <p><em>Daughter of</em> Smt. Piyali Shome &amp; <br>Shri Subhra Kanti Shome</p>
-            <p><em>Granddaughter of</em> Smt. Nilima Shome &amp; <br>Late Sunil Shome</p>
+            <p><em>Daughter of</em> Shri Subhra Kanti Shome &amp; <br>Smt. Piyali Shome</p>
+            <p><em>Granddaughter of</em> Late Sunil Shome &amp; <br>Smt. Nilima Shome</p>
           </div>
         </div>
         <div class="saveRow">
@@ -412,6 +430,22 @@ dialog a{width:100%;margin:.35rem 0}
     <h2 id="venueTitle">The venues</h2>
     <p class="sub">VIP Road, Kaikhali <span>·</span> Kolkata</p>
     <div class="addressBook" id="addressBook"></div>
+  </section>
+
+  <section class="family-welcome" id="saria-family" aria-labelledby="family-title">
+    <img class="welcome-ganesh" src="assets/ganesh.svg" alt="Shri Ganesh" loading="lazy">
+    <img class="welcome-mantra" src="assets/blessing.svg" alt="Om Gam Ganapataye Namah" loading="lazy">
+    <h2 id="family-title">Saria Family</h2>
+    <p>Our entire family warmly welcomes you to the wedding of Nilesh and Rushali. We would be honoured by your presence and blessings.</p>
+    <h3>Blessings from</h3>
+    <ul class="blessings" role="list">
+      <li>Late Banwari Lal Agarwala<br>Late Draupadi Devi Agarwala</li>
+      <li>Shri Sushil Agarwala<br>Smt. Kusum Agarwala</li>
+      <li>Shri Rajender Agarwala<br>Smt. Suchitra Agarwala</li>
+      <li>Shri Suresh Agarwala<br>Smt. Seema Agarwala</li>
+      <li>Shri Arun Kumar Agarwala<br>Smt. Savita Agarwala</li>
+    </ul>
+    <img class="kalash" src="assets/kalash.svg" alt="" loading="lazy">
   </section>
 
   <footer class="farewell">
@@ -561,10 +595,6 @@ const {events,venues,photos} = {
     {
       "file": "lights.webp",
       "alt": "Nilesh and Rushali in pink beneath strings of lights"
-    },
-    {
-      "file": "lanterns.webp",
-      "alt": "Nilesh and Rushali in a garden lit by hanging lanterns"
     }
   ]
 };
@@ -588,7 +618,7 @@ function syncSound(){
 function playSong(){
   melody.play().catch(()=>{
     syncSound();
-    if(wantMusic)$('#musicNotice').textContent='Select the music button to start the instrumental.';
+    if(wantMusic)$('#musicNotice').textContent='Select the music button to start the song.';
   });
 }
 melody.addEventListener('playing',syncSound);
